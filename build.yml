@@ -1,0 +1,25 @@
+name: Build Nada POS for Windows 32-bit
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Build Windows x86 installer
+        run: npm run dist
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nada_POS_Setup_x86
+          path: dist/Nada_POS_Setup_x86.exe
+          if-no-files-found: error
